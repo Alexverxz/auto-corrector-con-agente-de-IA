@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autocorrector Lógico con Agente de IA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-body">
+
+    <main class="container py-5">
+        <div class="card panel-principal p-4 shadow-sm mx-auto">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge text-bg-primary">Autocorrector Lógico + IA</span>
+                <span id="estadoPredictivo" class="badge text-bg-secondary">Cargando biblioteca...</span>
+            </div>
+
+            <h1 class="h4 fw-bold text-primary mb-2">Autocorrector de Completación Lógica</h1>
+            <p class="text-muted small mb-3">
+                Completa oraciones incompletas con palabras lógicas usando la biblioteca local (<code>Trie</code>) o consultando al agente de IA.
+            </p>
+
+            <!-- Configuración rápida de API Key para el agente -->
+            <div class="mb-3 p-3 rounded-3 bg-light border">
+                <label for="inputApiKey" class="form-label small fw-semibold text-secondary mb-1">
+                    API Key del agente de IA (opcional si usas solo modo local):
+                </label>
+                <div class="input-group input-group-sm">
+                    <input type="password" id="inputApiKey" class="form-control bg-white text-dark"
+                        placeholder="Pega aquí tu API Key (se guarda solo en esta sesión)">
+                    <button type="button" class="btn btn-outline-primary" id="btnGuardarKey">
+                        Activar Agente
+                    </button>
+                </div>
+                <div id="estadoAgente" class="form-text text-muted small mt-1">
+                    Modo actual: Local (Trie + Reglas)
+                </div>
+            </div>
+
+            <!-- Oraciones incompletas rápidas -->
+            <div class="mb-3">
+                <label class="form-label small fw-semibold text-secondary">Elige una oración incompleta de prueba:</label>
+                <div id="retosOraciones" class="d-flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="mb-3 position-relative">
+                <label for="inputOracion" class="form-label small fw-semibold text-secondary">Oración a completar:</label>
+                <input type="text" id="inputOracion" class="form-control form-control-lg bg-white text-dark" maxlength="80"
+                    placeholder="Ej: El perro es un " autocomplete="off">
+
+                <div class="d-flex justify-content-between align-items-center mt-2">
+                    <span id="contadorChars" class="form-text text-muted small">0 / 80 caracteres</span>
+                    <span id="pistaContexto" class="small text-primary fw-medium"></span>
+                </div>
+
+                <!-- Sugerencias lógicas -->
+                <div id="listaSugerencias" class="list-group sugerencias-box shadow-sm"></div>
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+                <button type="button" class="btn btn-primary fw-semibold py-2" id="btnRevisar">
+                    Verificar con Agente / Lógica
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="btnLimpiar">
+                    Limpiar y probar otra oración
+                </button>
+            </div>
+
+            <div id="resultadoBox" class="mt-3"></div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
